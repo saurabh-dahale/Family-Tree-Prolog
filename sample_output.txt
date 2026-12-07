@@ -1,0 +1,123 @@
+
+1. Basic facts
+--------------
+?- male(X).
+   arthur ;
+   victor ;
+   daniel ;
+   leo ;
+   sam ;
+   jonah ;
+   kiran ;
+   omar ;
+   quinn ;
+   rafael ;
+   false.
+?- parent(daniel, iris).
+   true.
+?- parent(iris, daniel).
+   false.
+
+2. Who are the children of a particular person?
+-----------------------------------------------
+?- children(maya, C).
+   [daniel,leo,rosa].
+?- children(iris, C).
+   [tara,umi].
+?- children_or_none(tara, C).
+   [].
+
+3. Who are the siblings of a particular person?
+-----------------------------------------------
+?- siblings(rosa, S).
+   [daniel,leo].
+?- siblings(iris, S).
+   [jonah].
+?- siblings_or_none(nadia, S).
+   [].
+
+4. Grandparents
+---------------
+?- grandparent(G, tara).
+   daniel ;
+   priya ;
+   false.
+?- grandparent(maya, iris).
+   true.
+?- grandparent(daniel, iris).
+   false.
+?- great_grandparent(G, tara).
+   arthur ;
+   maya ;
+   false.
+
+5. Is one person a cousin of another?
+-------------------------------------
+?- are_cousins(iris, kiran).
+   true.
+?- are_cousins(iris, jonah).
+   false.
+?- cousins(iris, C).
+   [kiran,lila,omar,pia].
+?- cousins(omar, C).
+   [iris,jonah,kiran,lila].
+
+6. Aunts, uncles, nieces and nephews
+------------------------------------
+?- uncle(U, iris).
+   leo ;
+   leo ;
+   sam ;
+   sam ;
+   false.
+?- setof(U, uncle(U, iris), Us).
+   [leo,sam].
+?- setof(A, aunt(A, iris), As).
+   [nadia,rosa].
+?- setof(N, niece(N, rosa), Ns).
+   [iris,pia].
+
+7. Half siblings
+----------------
+?- sibling(tara, umi).
+   true.
+?- full_sibling(tara, umi).
+   false.
+?- half_sibling(tara, umi).
+   true.
+
+8. Recursion: ancestors and descendants
+---------------------------------------
+?- descendants(maya, D).
+   [daniel,iris,jonah,kiran,leo,lila,omar,pia,rosa,tara,umi].
+?- descendants(rosa, D).
+   [kiran,lila].
+?- ancestors(tara, A).
+   [arthur,daniel,iris,maya,priya,quinn].
+?- ancestor(maya, tara).
+   true.
+?- generations_between(maya, tara, N).
+   3.
+
+9. Naming a relationship
+------------------------
+?- relationship(iris, jonah, R).
+   sibling.
+?- relationship(maya, iris, R).
+   grandparent.
+?- relationship(iris, kiran, R).
+   cousin.
+?- relationship(rosa, iris, R).
+   aunt_or_uncle.
+?- relationship(tara, victor, R).
+   unrelated.
+
+10. The guards that keep the rules honest
+-----------------------------------------
+?- sibling(iris, iris).
+   false.
+?- cousin(iris, jonah).
+   false.
+?- ancestor(maya, maya).
+   false.
+

@@ -1,0 +1,5 @@
+*.qlf
+.DS_Store
+doc/node_modules/
+doc/doc.json
+doc/__pycache__/
