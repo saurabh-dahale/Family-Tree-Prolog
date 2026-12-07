@@ -143,15 +143,10 @@ sibling(X, Y) :-
     parent(P, Y),
     X \== Y.
 
-% sibling/2 above succeeds once per shared parent, so full siblings come back
-% twice. This version commits to the first solution per pair, which is what a
-% query asking "who are my siblings" actually wants.
-sibling_once(X, Y) :-
-    distinct_sibling(X, Y).
-
-distinct_sibling(X, Y) :-
-    setof(S, sibling(X, S), Siblings),
-    member(Y, Siblings).
+% sibling/2 succeeds once per shared parent, so full siblings come back twice.
+% siblings/2 near the bottom of this file wraps it in setof/3, which is where
+% the deduplication belongs: the rule stays a plain statement of what a
+% sibling is, and the query decides how to present the answers.
 
 brother(X, Y) :- sibling(X, Y), male(X).
 sister(X, Y) :- sibling(X, Y), female(X).

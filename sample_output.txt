@@ -13,6 +13,8 @@
    quinn ;
    rafael ;
    false.
+?- setof(X, female(X), Women).
+   [elena,iris,lila,maya,nadia,pia,priya,rosa,tara,umi].
 ?- parent(daniel, iris).
    true.
 ?- parent(iris, daniel).
@@ -112,7 +114,53 @@
 ?- relationship(tara, victor, R).
    unrelated.
 
-10. The guards that keep the rules honest
+10. The remaining rules, one query each
+---------------------------------------
+?- setof(X, person(X), People).
+   [arthur,daniel,elena,iris,jonah,kiran,leo,lila,maya,nadia,omar,pia,priya,quinn,rafael,rosa,sam,tara,umi,victor].
+?- setof(X, founder(X), Founders).
+   [arthur,elena,maya,priya,quinn,rafael,sam,victor].
+?- father(F, iris).
+   daniel ;
+   false.
+?- mother(M, iris).
+   priya ;
+   false.
+?- child(C, rosa).
+   kiran ;
+   lila ;
+   false.
+?- son(S, rosa).
+   kiran ;
+   false.
+?- daughter(D, rosa).
+   lila ;
+   false.
+?- spouse(S, rosa).
+   sam ;
+   false.
+?- setof(G, grandfather(G, tara), Gs).
+   [daniel].
+?- setof(G, grandmother(G, tara), Gs).
+   [priya].
+?- brother(B, iris).
+   jonah ;
+   jonah ;
+   false.
+?- setof(S, sister(S, jonah), Ss).
+   [iris].
+?- setof(N, nephew(N, rosa), Ns).
+   [jonah,omar].
+?- descendant(D, iris).
+   tara ;
+   umi ;
+   false.
+?- setof(P, parent_in_law(P, priya), Ps).
+   [arthur,maya].
+?- setof(S, sibling_in_law(S, priya), Ss).
+   [leo,rosa].
+
+11. The guards that keep the rules honest
 -----------------------------------------
 ?- sibling(iris, iris).
    false.
