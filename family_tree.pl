@@ -10,7 +10,7 @@
 % Run:   swipl family_tree.pl
 %        ?- children(maya, C).
 % Tests: swipl -g run_tests -t halt tests.pl
-% Demo:  swipl -q -f family_tree.pl -g demo -t halt queries.pl
+% Demo:  swipl -q -g demo -t halt queries.pl
 %
 % The family is invented. Four generations, with two branches that marry in,
 % so that cousins, great-grandparents and in-laws all have real answers.

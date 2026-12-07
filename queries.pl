@@ -4,13 +4,17 @@
 % output in the document is transcribed from a real session rather than
 % written out by hand.
 %
-% Run: swipl -q -f family_tree.pl -g demo -t halt queries.pl
+% Run: swipl -q -g demo -t halt queries.pl
+%
+% The file loads family_tree.pl itself, so the command above is enough. Passing
+% the facts explicitly, as in -f family_tree.pl, also works and loads them once.
 %
 % Each entry below is the query exactly as it would be typed at the ?- prompt,
 % paired with the goal that produces its answer. The printer shows the query
 % and then what Prolog returned, in the order the assignment asks for them.
 
 :- use_module(library(lists)).
+:- ensure_loaded(family_tree).
 
 % ---------------------------------------------------------------- printing
 

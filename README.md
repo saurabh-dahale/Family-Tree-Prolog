@@ -29,8 +29,8 @@ swipl family_tree.pl              # interactive
 ```
 
 ```bash
-swipl -q -f family_tree.pl -g demo -t halt queries.pl   # the sample queries
-swipl -g run_tests -t halt tests.pl                     # the test suite
+swipl -q -g demo -t halt queries.pl    # the sample queries
+swipl -g run_tests -t halt tests.pl    # the test suite
 ```
 
 Requires SWI-Prolog 9 or later. Nothing outside the standard library is used,
